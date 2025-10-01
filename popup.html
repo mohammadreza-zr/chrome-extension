@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Proxy Switcher</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔒 Auto Proxy</h1>
+        <div class="status">
+          <span id="vpnStatus" class="status-indicator"></span>
+        </div>
+      </header>
+
+      <div class="toggle-section">
+        <label class="switch">
+          <input type="checkbox" id="proxyToggle" />
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">Proxy Enabled</span>
+      </div>
+
+      <div class="toggle-section">
+        <label class="switch">
+          <input type="checkbox" id="autoAddToggle" />
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">🤖 Auto-Add Related Domains</span>
+      </div>
+
+      <div class="proxy-config">
+        <h3>Proxy Configuration</h3>
+
+        <div class="form-group">
+          <label>Type:</label>
+          <select id="proxyType">
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+            <option value="socks4">SOCKS4</option>
+            <option value="socks5">SOCKS5</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Host:</label>
+          <input type="text" id="proxyHost" placeholder="127.0.0.1" />
+        </div>
+
+        <div class="form-group">
+          <label>Port:</label>
+          <input type="text" id="proxyPort" placeholder="1080" />
+        </div>
+
+        <button id="saveConfig" class="btn btn-primary">
+          Save Configuration
+        </button>
+      </div>
+
+      <div class="whitelist-section">
+        <h3>Whitelist</h3>
+        <p class="info">
+          Add a site manually, then 🤖 Auto-Add will find and add its related
+          domains (APIs, CDNs, images, etc.)
+        </p>
+
+        <button id="addCurrentSite" class="btn btn-success add-site-btn">
+          ➕ Add Current Site + All Domains
+        </button>
+
+        <div
+          id="detectedDomains"
+          class="detected-domains"
+          style="display: none"
+        >
+          <p class="detected-label">🔍 Detected domains on this page:</p>
+          <div id="detectedList" class="detected-list"></div>
+        </div>
+
+        <div id="whitelistContainer" class="whitelist-items">
+          <!-- Whitelist items will be added here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

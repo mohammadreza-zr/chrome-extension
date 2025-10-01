@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Storage Test</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      button {
+        margin: 5px;
+        padding: 10px 15px;
+        cursor: pointer;
+      }
+      #output {
+        background: #f0f0f0;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+        white-space: pre-wrap;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Extension Storage Test</h2>
+    <p>Test if your whitelist is being saved properly</p>
+
+    <button id="checkStorage">Check Current Storage</button>
+    <button id="clearStorage">Clear All Storage</button>
+
+    <div id="output">Click "Check Current Storage" to see what's saved...</div>
+
+    <script>
+      document
+        .getElementById("checkStorage")
+        .addEventListener("click", async () => {
+          const data = await chrome.storage.local.get([
+            "proxyConfig",
+            "whitelist",
+          ]);
+          document.getElementById("output").textContent =
+            "Current Storage:\n\n" + JSON.stringify(data, null, 2);
+        });
+
+      document
+        .getElementById("clearStorage")
+        .addEventListener("click", async () => {
+          await chrome.storage.local.clear();
+          document.getElementById("output").textContent = "Storage cleared!";
+        });
+    </script>
+  </body>
+</html>
